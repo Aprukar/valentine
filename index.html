@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to top,#141e30,#243b55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+}
+
+/* INTRO */
+#intro{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to top,#0f2027,#203a43);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+.bigHeart{
+    font-size:90px;
+    animation:heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+    100%{transform:scale(1);}
+}
+
+.enterBtn{
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff1a75;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* QUESTION */
+#question{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    position:absolute;
+}
+
+.choiceBtn{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yesBtn{
+    background:#ff1a75;
+    color:white;
+}
+
+.noBtn{
+    background:white;
+    color:#ff1a75;
+    position:absolute;
+}
+
+/* ENVELOPE */
+#main{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+}
+
+.envelope{
+    position:relative;
+    width:330px;
+    height:210px;
+    background:linear-gradient(135deg,#ff4d88,#ff80aa);
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    transition:0.5s;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    width:0;
+    height:0;
+    border-left:165px solid transparent;
+    border-right:165px solid transparent;
+    border-top:105px solid #ff99bb;
+    transform-origin:top;
+    transition:0.8s;
+}
+
+.letter{
+    position:absolute;
+    width:270px;
+    height:180px;
+    background:white;
+    top:60px;
+    left:20px;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    color:#b30059;
+    font-size:15px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.8s;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    opacity:1;
+    transform:translateY(-100px);
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    opacity:0.8;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+
+<!-- INTRO -->
+<div id="intro">
+    <div class="bigHeart">❤️</div>
+    <h2>Happy Valentine’s Day ❤️</h2>
+    <button class="enterBtn" onclick="enterSite()">Enter 💕</button>
+</div>
+
+<!-- QUESTION -->
+<div id="question">
+    <h2>Will You Be My Valentine? 💖</h2>
+    <button class="choiceBtn yesBtn" onclick="showEnvelope()">YES 💕</button>
+    <button class="choiceBtn noBtn" id="noBtn">NO 😜</button>
+</div>
+
+<!-- ENVELOPE -->
+<div id="main">
+    <h2>Happy Valentine’s Day ❤️</h2>
+
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="flap"></div>
+        <div class="letter">
+            <b> To: My Love ❤️</b><br><br>
+            Happy Valentine Day to the man who owns my heart 💕<br>
+            Every day with you feels like a blessing .<br>
+            Thank you for loving me the way you do .<br>
+            My forever person 💍<br>
+            I love you.........😘😘😘😘
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Enter */
+function enterSite(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("question").style.display="flex";
+    document.getElementById("bgMusic").play();
+}
+
+/* YES */
+function showEnvelope(){
+    document.getElementById("question").style.display="none";
+    document.getElementById("main").style.display="flex";
+}
+
+/* Open Envelope */
+function openEnvelope(el){
+    el.classList.toggle("open");
+}
+
+/* Moving NO + Growing YES */
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.querySelector(".yesBtn");
+
+let scale = 1;
+let noCount = 0;
+
+noBtn.addEventListener("mouseover", function(){
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    scale += 0.2;
+    yesBtn.style.transform = "scale(" + scale + ")";
+    noCount++;
+
+    if(noCount >= 5){
+        showEnvelope();
+    }
+});
+
+/* Floating Hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },6000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
